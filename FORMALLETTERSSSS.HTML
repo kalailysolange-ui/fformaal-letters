@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formal Letter Writing | Grade 11</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --surface: #ffffff;
+            --text: #333333;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 4rem;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 1rem 0 0.5rem;
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Steps & Types Cards --- */
+        .card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #e1e4e8;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: #eef2f5;
+            border-color: var(--secondary);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* --- Toolkit --- */
+        .toolkit-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tool-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tool-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tool-body {
+            padding: 1rem;
+            display: none;
+            background: #fff;
+        }
+
+        .tool-item.active .tool-body {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .phrase-tag {
+            display: inline-block;
+            background: #e1f5fe;
+            color: var(--primary);
+            padding: 4px 10px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- Sample Text --- */
+        .sample-box {
+            background: #fffbf0;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* --- Exercises --- */
+        .exercise-block {
+            background: #f0f4f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .input-area {
+            margin-top: 1rem;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"], select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        select {
+            background-color: white;
+            min-width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        .feedback.correct { color: #27ae60; }
+        .feedback.wrong { color: #c0392b; }
+
+        /* --- Prompts --- */
+        .prompts-list {
+            list-style: none;
+        }
+
+        .prompt-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .prompt-number {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* --- Animations --- */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Formal Letter Writing</h1>
+    <p>A comprehensive guide for Grade 11 students</p>
+</header>
+
+<div class="container">
+
+    <!-- 1. The Steps -->
+    <section id="steps">
+        <h2>The Anatomy of a Formal Letter</h2>
+        <p>Every formal letter follows a strict structure to ensure clarity and respect. Review the essential steps below.</p>
+        <br>
+        <div class="grid-4">
+            <div class="card">
+                <img src="https://picsum.photos/seed/address/300/200" alt="Address" class="card-img">
+                <h3>1. Sender Info</h3>
+                <p>Write your address in the top right corner.</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/seed/date/300/200" alt="Date" class="card-img">
+                <h3>2. The Date</h3>
+                <p>Write the date below your address.</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/seed/recipient/300/200" alt="Recipient" class="card-img">
+                <h3>3. Recipient Info</h3>
+                <p>Write the recipient's name and address on the left.</p>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/seed/greeting/300/200" alt="Greeting" class="card-img">
+                <h3>4. Salutation</h3>
+                <p>Use "Dear Mr. Smith" or "Dear Sir/Madam".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Types of Formal Letters (New Section) -->
+    <section id="types">
+        <h2>Types of Formal Letters</h2>
+        <p>Formal letters have different purposes. Understanding the type helps you choose the right tone and vocabulary.</p>
+        <br>
+        <div class="grid-2">
+            <!-- Complaint -->
+            <div class="card">
+                <img src="https://picsum.photos/seed/angry/300/200" alt="Complaint" class="card-img">
+                <span class="badge">Letter of Complaint</span>
+                <h3>Expression of Dissatisfaction</h3>
+                <p>Used when you are unhappy with a product, service, or situation. The tone must be firm but polite.</p>
+            </div>
+            <!-- Application -->
+            <div class="card">
+                <img src="https://picsum.photos/seed/job/300/200" alt="Application" class="card-img">
+                <span class="badge">Letter of Application</span>
+                <h3>Job or School Request</h3>
+                <p>Used to apply for a job, internship, or school place. You must highlight your skills and qualifications.</p>
+            </div>
+            <!-- Request -->
+            <div class="card">
+                <img src="https://picsum.photos/seed/info/300/200" alt="Request" class="card-img">
+                <span class="badge">Letter of Request</span>
+                <h3>Asking for Information</h3>
+                <p>Used to ask for details, permission, or a favor. It requires a very polite and respectful tone.</p>
+            </div>
+            <!-- Apology -->
+            <div class="card">
+                <img src="https://picsum.photos/seed/sorry/300/200" alt="Apology" class="card-img">
+                <span class="badge">Letter of Apology</span>
+                <h3>Admitting a Mistake</h3>
+                <p>Used to say sorry formally. You must accept responsibility and explain how you will fix the problem.</p>
+            </div>
+        </div>
+
+        <br>
+        <h3>Exercise: Identify the Type</h3>
+        <div class="exercise-block">
+            <p><strong>Scenario 1:</strong> You bought a laptop that stopped working after two days. You want your money back.</p>
+            <div class="input-area">
+                <select id="type-q1">
+                    <option value="">Select the correct type...</option>
+                    <option value="complaint">Letter of Complaint</option>
+                    <option value="application">Letter of Application</option>
+                    <option value="apology">Letter of Apology</option>
+                </select>
+                <button onclick="checkType('type-q1', 'complaint', 'Correct. You are expressing dissatisfaction.')">Check</button>
+            </div>
+            <div id="fb-type-q1" class="feedback"></div>
+        </div>
+
+        <div class="exercise-block">
+            <p><strong>Scenario 2:</strong> You saw an advertisement for a summer job at a local newspaper.</p>
+            <div class="input-area">
+                <select id="type-q2">
+                    <option value="">Select the correct type...</option>
+                    <option value="complaint">Letter of Complaint</option>
+                    <option value="request">Letter of Request</option>
+                    <option value="application">Letter of Application</option>
+                </select>
+                <button onclick="checkType('type-q2', 'application', 'Correct. You are applying for a job.')">Check</button>
+            </div>
+            <div id="fb-type-q2" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- 3. Toolkit -->
+    <section id="toolkit">
+        <h2>Writer's Toolkit</h2>
+        <p>Click on the categories to see useful linking words and phrases.</p>
+        <br>
+        <div class="toolkit-container">
+            <div class="tool-item" onclick="toggleTool(this)">
+                <div class="tool-header">
+                    Opening Phrases <span>?</span>
+                </div>
+                <div class="tool-body">
+                    <span class="phrase-tag">I am writing to complain about...</span>
+                    <span class="phrase-tag">I would like to apply for the position of...</span>
+                    <span class="phrase-tag">I am writing to inquire about...</span>
+                </div>
+            </div>
+            <div class="tool-item" onclick="toggleTool(this)">
+                <div class="tool-header">
+                    Polite Agreements & Refusals <span>?</span>
+                </div>
+                <div class="tool-body">
+                    <span class="phrase-tag">I would be grateful if...</span>
+                    <span class="phrase-tag">Unfortunately, I am unable to...</span>
+                    <span class="phrase-tag">I regret to inform you that...</span>
+                </div>
+            </div>
+            <div class="tool-item" onclick="toggleTool(this)">
+                <div class="tool-header">
+                    Closing Phrases <span>?</span>
+                </div>
+                <div class="tool-body">
+                    <span class="phrase-tag">I look forward to hearing from you.</span>
+                    <span class="phrase-tag">I expect a prompt reply.</span>
+                    <span class="phrase-tag">Thank you for your consideration.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Sample Text & Analysis -->
+    <section id="sample">
+        <h2>Sample Text Analysis</h2>
+        <p>Read the following formal letter. It is an example of a Letter of Complaint and contains approximately 245 words.</p>
+
+        <div class="sample-box">
+12 Elm Street
+London
+SW1A 1AA
+November 10, 2023
+
+The Customer Service Manager
+TechWorld Electronics
+London
+EC1A 1BB
+
+Dear Sir/Madam,
+
+I am writing to express my dissatisfaction with the service I received regarding my recent online order (Order #9988).
+
+On October 25, I purchased a "SuperSound" wireless headset from your website. The delivery arrived five days late, which was inconvenient as I needed the item for a business trip. However, the main issue is that the product is defective. The left earphone produces a loud crackling sound, making it impossible to use for phone calls.
+
+I tried troubleshooting by following the manual instructions, but the problem persisted. Furthermore, when I attempted to contact your support line last Tuesday, I was on hold for over forty minutes.
+
+Therefore, I would like to request a full refund of £79.99 or a replacement unit sent by express delivery. I have attached a copy of my receipt and a photo of the defect for your reference.
+
+I hope you will resolve this matter quickly. I expect a reply within seven days.
+
+Yours faithfully,
+
+John Doe
+        </div>
+
+        <h3>Comprehension Exercise</h3>
+        <div class="exercise-block">
+            <label><strong>1. What is the main problem described in the first paragraph?</strong></label>
+            <div class="input-area">
+                <input type="text" id="q1" placeholder="Type the answer here...">
+                <button onclick="checkAnswer('q1', ['late', 'delivery', 'service'], 'Correct. The delivery was late.')">Check</button>
+            </div>
+            <div id="fb-q1" class="feedback"></div>
+        </div>
+
+        <div class="exercise-block">
+            <label><strong>2. What does the writer ask for in the third paragraph?</strong></label>
+            <div class="input-area">
+                <input type="text" id="q2" placeholder="Type the answer here...">
+                <button onclick="checkAnswer('q2', ['refund', 'replacement', 'money'], 'Correct. A refund or replacement.')">Check</button>
+            </div>
+            <div id="fb-q2" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- 5. Creative Prompts -->
+    <section id="prompts">
+        <h2>Writing Prompts</h2>
+        <p>Choose one scenario below to write a formal letter. Use the structure and types you have learned.</p>
+        <br>
+        <ul class="prompts-list">
+            <li class="prompt-item">
+                <div class="prompt-number">1</div>
+                <div>
+                    <strong>Application</strong>
+                    <p>Write to a local bookstore to apply for a weekend job. Mention your love for reading and your availability.</p>
+                </div>
+            </li>
+            <li class="prompt-item">
+                <div class="prompt-number">2</div>
+                <div>
+                    <strong>Complaint</strong>
+                    <p>Write to the director of the city transport office to complain about the dirty condition of the buses.</p>
+                </div>
+            </li>
+            <li class="prompt-item">
+                <div class="prompt-number">3</div>
+                <div>
+                    <strong>Request</strong>
+                    <p>Write to your school principal to request permission to organize a charity bake sale.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer style="text-align: center; margin-top: 2rem; color: #777;">
+    <p>&copy; Grade 11 English Course</p>
+</footer>
+
+<!-- Toast Element -->
+<div id="toast"></div>
+
+<script>
+    // Toggle Toolkit
+    function toggleTool(element) {
+        const isActive = element.classList.contains('active');
+        const allTools = document.querySelectorAll('.tool-item');
+        allTools.forEach(t => t.classList.remove('active'));
+        
+        if (!isActive) {
+            element.classList.add('active');
+        }
+    }
+
+    // Check Text Answers
+    function checkAnswer(inputId, keywords, successMsg) {
+        const input = document.getElementById(inputId);
+        const feedback = document.getElementById('fb-' + inputId);
+        const val = input.value.toLowerCase().trim();
+
+        if (val.length === 0) {
+            showToast("Please enter an answer.");
+            return;
+        }
+
+        const isCorrect = keywords.some(k => val.includes(k));
+
+        if (isCorrect) {
+            feedback.textContent = successMsg;
+            feedback.className = "feedback correct";
+            input.style.borderColor = "#27ae60";
+        } else {
+            feedback.textContent = "Try again. Look at the text carefully.";
+            feedback.className = "feedback wrong";
+            input.style.borderColor = "#c0392b";
+        }
+    }
+
+    // Check Dropdown Types
+    function checkType(selectId, correctVal, successMsg) {
+        const select = document.getElementById(selectId);
+        const feedback = document.getElementById('fb-' + selectId);
+        const val = select.value;
+
+        if (val === "") {
+            showToast("Please select an option.");
+            return;
+        }
+
+        if (val === correctVal) {
+            feedback.textContent = successMsg;
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Incorrect choice. Read the scenario again.";
+            feedback.className = "feedback wrong";
+        }
+    }
+
+    // Toast Notification
+    function showToast(message) {
+        const x = document.getElementById("toast");
+        x.textContent = message;
+        x.className = "show";
+        setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+    }
+</script>
+
+</body>
+</html>
